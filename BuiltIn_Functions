@@ -1,0 +1,176 @@
+<?php
+$caseString = "Holy Angel University";
+$countString = "Kirsten Keithleen Anne Zapanta";
+$remRepString = " Brick quiz whangs jumpy veldt fox ";
+$updatingArray1 = array('Max', 'Eleven', 'Will', 'Dustin', 'Lucas');
+array_unshift($updatingArray1, 'Mike');
+$updatingArray2 = $updatingArray1;
+array_push($updatingArray2, 'Steve');
+$updatingArray3 = $updatingArray2;
+array_shift($updatingArray3);
+$updatingArray4 = $updatingArray3;
+array_pop($updatingArray4);
+$updatingArray5 = $updatingArray4;
+array_unique($updatingArray5);
+$sortingArray1 = ['Max', 'Eleven', 'Will', 'Dustin', 'Lucas'];
+sort($sortingArray1);
+$sortedAsc = implode(', ', $sortingArray1);
+$sortingArray2 = $sortingArray1;
+rsort($sortingArray2);
+$sortedDesc = implode(', ', $sortingArray2);
+$infoArray1 = ['Max', 'Eleven', 'Will', 'Dustin', 'Lucas'];
+$searchedValue = 'Steve';
+if (in_array($searchedValue, $infoArray1)) {
+    $inArray = $searchedValue . " is found";
+} else {
+    $inArray = $searchedValue . " is not found";
+}
+$arrayCount = count($infoArray1);
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+table {
+  font-family: arial, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td {
+  border: 1px solid #dddddd;
+  text-align: left;
+  padding: 8px;
+}
+
+tr:nth-child(even) {
+  background-color: #dddddd;
+}
+</style>
+</head>
+<body>
+
+<h1>Built-In Functions</h1>
+
+<h2>Changing the Case of Characters</h2>
+
+<table>
+  <tr>
+    <td>Lowercase</td>
+    <td><?= strtolower($caseString) ?></td>
+  </tr>
+  <tr>
+    <td>Uppercase</td>
+    <td><?= strtoupper($caseString) ?></td>
+  </tr>
+  <tr>
+    <td>Capitalize</td>
+    <td><?= ucwords($caseString) ?></td>
+  </tr>
+</table>
+
+<h2>Counting Characters and Words</h2>
+
+<table>
+  <tr>
+    <td>Number of Characters</td>
+    <td><?= strlen($countString) ?></td>
+  </tr>
+  <tr>
+    <td>Number of Words</td>
+    <td><?= str_word_count($countString) ?></td>
+  </tr>
+</table>
+
+<h2>Removing and Replacing Characters</h2>
+
+<table>
+  <tr>
+    <td>Remove Whitespaces from Left</td>
+    <td><?= ltrim($remRepString, ' ') ?></td>
+  </tr>
+  <tr>
+    <td>Remove Whitespaces from Right</td>
+    <td><?= rtrim($remRepString, ' ')  ?></td>
+  </tr>
+  <tr>
+    <td>Remove Whitespace from Left and Right</td>
+    <td><?= trim($remRepString, ' ') ?></td>
+  </tr>
+  <tr>
+    <td>String Replace</td>
+    <td><?= str_replace('veldt', 'velat', $remRepString) ?></td>
+  </tr>
+  <tr>
+    <td>String Ireplace</td>
+    <td><?= str_ireplace('VELDT', 'velat', $remRepString) ?></td>
+  </tr>
+  <tr>
+    <td>String Repeat</td>
+    <td><?= str_repeat($remRepString, 2) ?></td>
+  </tr>
+</table>
+
+<h2>Other Built-in Functions</h2>
+
+<table>
+  <tr>
+    <td>Adding an Element at the Start</td>
+    <td>
+        <?php foreach ($updatingArray1 as $value): ?>
+        <li><?php echo htmlspecialchars($value); ?></li>
+        <?php endforeach; ?>
+    </td>
+  </tr>
+  <tr>
+    <td>Adding an Element at the End</td>
+    <td>
+        <?php foreach ($updatingArray2 as $value): ?>
+        <li><?php echo htmlspecialchars($value); ?></li>
+        <?php endforeach; ?>
+    </td>
+  </tr>
+  <tr>
+    <td>Removing the First Item from the Array</td>
+    <td>
+        <?php foreach ($updatingArray3 as $value): ?>
+        <li><?php echo htmlspecialchars($value); ?></li>
+        <?php endforeach; ?>
+    </td>
+  </tr>
+  <tr>
+    <td>Removing the Last Item from the Array</td>
+    <td>
+        <?php foreach ($updatingArray4 as $value): ?>
+        <li><?php echo htmlspecialchars($value); ?></li>
+        <?php endforeach; ?>
+    </td>
+  </tr>
+  <tr>
+    <td>Removing Duplicate Entries from the Array</td>
+    <td>
+        <?php foreach ($updatingArray5 as $value): ?>
+        <li><?php echo htmlspecialchars($value); ?></li>
+        <?php endforeach; ?>
+    </td>
+  </tr>
+  <tr>
+    <td>Ascending According to Value</td>
+    <td><?= $sortedAsc ?></td>
+  </tr>
+  <tr>
+    <td>Descending According to Value</td>
+    <td><?= $sortedDesc ?></td>
+  </tr>
+  <tr>
+    <td>Checking if a Value is in the Array</td>
+    <td><?= $inArray ?></td>
+  </tr>
+  <tr>
+    <td>Returns the Number of Items in the Array</td>
+    <td><?= $arrayCount ?></td>
+  </tr>
+</table>
+</body>
+</html>
